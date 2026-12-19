@@ -9,12 +9,13 @@ terraform {
 }
 
 provider "aws" {
-  region = "ap-south-1"
+  region  = "ap-south-1"
+  profile = "personal-terraform"
 }
 
 resource "aws_s3_bucket" "portfolio" {
   bucket        = "ayush-mehunkar-portfolio"
-  force_destroy = true
+  force_destroy = false
 }
 
 resource "aws_s3_bucket_website_configuration" "website" {
@@ -61,7 +62,6 @@ resource "aws_s3_object" "index" {
   content_type = "text/html"
   etag         = filemd5("index.html")
 }
-
 output "website_url" {
   value = "http://${aws_s3_bucket_website_configuration.website.website_endpoint}"
 }
